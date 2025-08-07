@@ -1,0 +1,64 @@
+﻿@{
+    ViewData["Title"] = "Chat com o Bot do Clima";
+}
+
+@Html.AntiForgeryToken()
+
+<h2>@ViewData["Title"]</h2>
+
+<div id="chat-box" style="border:1px solid #ccc; padding:10px; height:300px; overflow-y:auto; margin-bottom:10px;">
+</div>
+
+<input type="text" id="userInput" class="form-control" placeholder="Digite sua pergunta sobre o clima de uma cidade..." />
+<button id="sendBtn" class="btn btn-primary mt-2">Enviar</button>
+
+@section pagespecific {
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).on("click", "#sendBtn", function () {
+            const userMessage = $("#userInput").val();
+
+            if (!userMessage || userMessage.trim() === "") {
+                alert("Por favor, digite sua pergunta.");
+                return;
+            }
+
+            $("#chat-box").append(`<div><strong>Você:</strong> ${userMessage}</div>`);
+            $("#userInput").val("");
+
+            $.ajax({
+                type: "POST",
+                url: "/Chat/GetResponse",
+                data: { userMessage: userMessage },
+                headers: {
+                        'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                beforeSend: function () {
+                    $("#sendBtn").prop("disabled", true);
+                },
+                success: function (data) {
+                    if (data && data.response) {
+                        $("#chat-box").append(`<div><strong>Bot:</strong> ${data.response}</div>`);
+                        $("#chat-box").scrollTop($("#chat-box")[0].scrollHeight);
+                    } else {
+                        alert("Erro ao obter resposta do bot.");
+                    }
+                },
+                error: function (xhr, status, error) {
+                    alert("Erro na requisição: " + xhr.statusText);
+                },
+                complete: function () {
+                    $("#sendBtn").prop("disabled", false);
+                }
+            });
+        });
+
+        $(document).on("keypress", "#userInput", function (e) {
+            if (e.which === 13) {
+                $("#sendBtn").click();
+            }
+        });
+    </script>
+}

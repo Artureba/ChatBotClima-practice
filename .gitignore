@@ -1,0 +1,63 @@
+# Arquivos de configuração com informações sensíveis
+ChatBotClima/appsettings.json
+ChatBotClima/appsettings.Development.json
+ChatBotClima/appsettings.Production.json
+ChatBotClima/appsettings.*.json
+
+# Arquivos de configuração de usuário
+*.user
+*.userosscache
+*.sln.docstates
+
+# Arquivos de build e binários
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.cache
+
+# Logs
+*.log
+logs/
+
+# Arquivos temporários
+*.tmp
+*.temp
+*~
+
+# Arquivos de IDE
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# Arquivos de ambiente
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Arquivos de chaves e certificados
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Arquivos de backup
+*.bak
+*.backup
+
+# Arquivos de cobertura de teste
+*.coverage
+*.coveragexml
+
+# Arquivos de publicação
+publish/
